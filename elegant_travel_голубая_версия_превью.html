@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Отдых в Горах — Грузии </title>
+  <meta name="description" content="База отдыха у реки. Деревянные домики, баня, кафе, экскурсии. Онлайн-заявка и мессенджеры." />
+  <style>
+    /* ===== CSS ПЕРЕМЕННЫЕ (голубая палитра вместо зелёной) ===== */
+    :root{
+      --brand-900:#0b3b5a; /* глубокий тёмно-голубой */
+      --brand-800:#0f4f79;
+      --brand-700:#16669b;
+      --brand-600:#1e7fbe;
+      --brand-500:#27a0e0; /* основной акцент */
+      --brand-400:#56b8ea;
+      --brand-300:#87cff2;
+      --brand-200:#b6e3f8;
+      --brand-100:#e3f5fe; /* светлый фон */
+      --ink-900:#0f172a;   /* базовый текст */
+      --ink-700:#334155;
+      --ink-500:#64748b;
+      --surface:#ffffff;
+      --muted:#f5f7fb;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(15,79,121,.12);
+    }
+
+    /* ===== СБРОС + БАЗА ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink-900);background:var(--muted);line-height:1.6}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,92vw);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.2rem;border-radius:999px;background:var(--brand-600);color:#fff;font-weight:600;box-shadow:var(--shadow);transition:.25s ease}
+    .btn:hover{transform:translateY(-1px);background:var(--brand-700)}
+    .btn-outline{background:#fff;color:var(--brand-700);border:2px solid var(--brand-300);box-shadow:none}
+    .btn-outline:hover{background:var(--brand-100)}
+    .tag{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .6rem;border-radius:999px;background:rgba(39,160,224,.12);color:var(--brand-800);font-weight:600;font-size:.85rem}
+    .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* ===== ХЕДЕР ===== */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.75);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(15,79,121,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand-800)}
+    .brand .logo{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand-500),var(--brand-700));display:grid;place-items:center;color:white;font-weight:900;box-shadow:var(--shadow)}
+    .menu{display:flex;gap:1.2rem;flex-wrap:wrap}
+    .menu a{padding:.55rem .8rem;border-radius:999px;color:var(--ink-700);font-weight:600}
+    .menu a:hover{background:var(--brand-100);color:var(--brand-800)}
+
+    /* ===== ГЕРО-СЕКЦИЯ с параллаксом ===== */
+    .hero{position:relative;isolation:isolate}
+    .hero::before{
+      content:"";position:absolute;inset:0;z-index:-1; 
+      background:
+        radial-gradient(1200px 500px at 10% 0%, rgba(39,160,224,.25), transparent 60%),
+        radial-gradient(1000px 400px at 90% 10%, rgba(14,116,183,.18), transparent 60%),
+        linear-gradient(180deg, rgba(14,116,183,.12), rgba(14,116,183,0));
+    }
+    .hero-visual{position:absolute;inset:0;z-index:-2;overflow:hidden}
+    .hero-visual img{width:110%;height:110%;object-fit:cover;filter:saturate(1.05) contrast(1.02) brightness(.95)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,35,61,.55),rgba(8,35,61,.25),rgba(8,35,61,.55))}
+    .hero .content{padding:min(15vh,140px) 0 min(11vh,100px);color:white;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+    .hero h1{font-size:clamp(28px,5vw,56px);line-height:1.05;margin:0 0 .8rem;font-weight:900}
+    .hero p{font-size:clamp(15px,2.2vw,20px);max-width:680px;margin:.2rem 0 1.2rem}
+    .hero .badges{display:flex;gap:.6rem;flex-wrap:wrap}
+
+    /* ===== БЛОК ВОЗМОЖНОСТЕЙ ===== */
+    .features{padding:70px 0}
+    .grid{display:grid;gap:20px}
+    .grid.g4{grid-template-columns:repeat(4,1fr)}
+    .grid.g3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:1024px){.grid.g4{grid-template-columns:repeat(2,1fr)}.grid.g3{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid.g4,.grid.g3{grid-template-columns:1fr}}
+    .feature{padding:18px}
+    .feature h4{margin:.3rem 0 .2rem;font-size:1.05rem}
+    .feature p{margin:0;color:var(--ink-500);font-size:.95rem}
+    .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand-400),var(--brand-600));color:#fff;box-shadow:var(--shadow)}
+
+    /* ===== СЛАЙДЕР ПРОЖИВАНИЯ ===== */
+    .lodging{padding:50px 0}
+    .slider{position:relative}
+    .slides{display:grid;grid-auto-flow:column;grid-auto-columns:calc(33.33% - 14px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+    .slides::-webkit-scrollbar{height:8px}
+    .slides::-webkit-scrollbar-thumb{background:var(--brand-300);border-radius:999px}
+    .slide{scroll-snap-align:start}
+    .room{display:flex;flex-direction:column}
+    .room .photo{aspect-ratio:4/3;border-radius:16px 16px 0 0;overflow:hidden}
+    .room .body{padding:14px 16px}
+    .room .title{font-weight:800}
+    .nav-btn{position:absolute;top:45%;translate:0 -50%;padding:.7rem;border-radius:999px;background:#fff;border:1px solid rgba(15,79,121,.15);box-shadow:var(--shadow);cursor:pointer}
+    .nav-btn:hover{background:var(--brand-100)}
+    .nav-prev{left:-6px}.nav-next{right:-6px}
+    @media (max-width:900px){.slides{grid-auto-columns:calc(50% - 10px)}}
+    @media (max-width:560px){.slides{grid-auto-columns:100%}}
+
+    /* ===== БЛОК О БАЗЕ (деревянные дома) ===== */
+    .about{padding:70px 0;background:linear-gradient(180deg,var(--brand-100),#fff)}
+    .about .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:28px}
+    @media (max-width:900px){.about .wrap{grid-template-columns:1fr}}
+
+    /* ===== FAQ (аккордеон) ===== */
+    .faq{padding:60px 0}
+    .accordion{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+    .acc-item+ .acc-item{border-top:1px solid rgba(15,79,121,.1)}
+    .acc-btn{width:100%;text-align:left;padding:18px 20px;font-weight:700;color:var(--ink-700);background:#fff;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .acc-panel{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .acc-panel .inner{padding:0 20px 18px;color:var(--ink-500)}
+
+    /* ===== ОТЗЫВЫ ===== */
+    .reviews{padding:60px 0}
+    .review{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px;border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+    .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--brand-300),var(--brand-500))}
+
+    /* ===== КОНТАКТЫ ===== */
+    .contacts{padding:70px 0;background:var(--brand-100)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+    /* ===== ФУТЕР ===== */
+    footer{background:#0b2236;color:#c8d5e4;padding:38px 0 50px;margin-top:40px}
+    footer a{color:#e3f5fe}
+
+    /* ===== АНИМАЦИЯ ПРОЯВЛЕНИЯ ПРИ СКРОЛЛЕ ===== */
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="logo">GE</span>
+        <span>Elegant Travel</span>
+      </a>
+      <nav class="menu">
+        <a href="#tours">Туры</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#about">О компании</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-visual" data-parallax>
+      <!-- Фоновая фотография: замените ссылку на свою -->
+      <img src="https://scontent.ftbs6-2.fna.fbcdn.net/v/t39.30808-6/469060113_555323113780242_4214282699574215896_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=ie0Ynf2DHTIQ7kNvwGUBLgH&_nc_oc=AdnVHWltwxu3O-iTUDzmrtGXmaUKfkhjoVj76QLQbI1eOJlKxi5Tf408xmI1NXIrIiM&_nc_zt=23&_nc_ht=scontent.ftbs6-2.fna&_nc_gid=RQlU_SCzyg7RdEohIY-gdg&oh=00_AfgppyhqMo1CG0Dwip8XDWSBld_Z8PxI84Z4BMdU_ZXn5w&oe=691A94DA" alt="Горы и река" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container content">
+      <div class="badges">
+        <span class="tag">.</span>
+        <span class="tag">.</span>
+        <span class="tag">.</span>
+      </div>
+      <h1>Welcome to Georgia</h1>
+      <p>Elegant Travel.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="btn" href="#contacts">Book me</a>
+        <a class="btn btn-outline" href="#about">More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features container" id="tours">
+    <h2 style="margin:0 0 16px">Экскулюзивные туры по Грузии</h2>
+    <div class="grid g4 reveal">
+      <div class="card feature">
+        <div class="icon">https://scontent.ftbs6-2.fna.fbcdn.net/v/t39.30808-6/484802589_623137233815484_5291666571976663708_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=vgNzq29oBnYQ7kNvwEiTL21&_nc_oc=AdkSulAOsKZv9SjJ6QyR-x0O8mHpQq3HtUrtEB-lGpzVOyOJR4M_pH7aw47cMTOiOOw&_nc_zt=23&_nc_ht=scontent.ftbs6-2.fna&_nc_gid=-f8XTrLjGyn7Y7nI2ycIBg&oh=00_Afi1G6yr8VtdZCx7e-1OPkOjoD_iD-83cCz9mxoI0frikw&oe=691AC313</div>
+        <h4>Казбеги</h4>
+        <p>Туры по горам Казбеги.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon"><img src="https://scontent.ftbs6-2.fna.fbcdn.net/v/t39.30808-6/484972980_624089390386935_4600384793537212839_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=bJ13bUKViPYQ7kNvwHDSOcm&_nc_oc=AdlhPNqHgvO-7xA-h_C18uJf5EWSuz7_SboVBKAsaYtEDlxcrcV_gv_fvvH_uWrSgOg&_nc_zt=23&_nc_ht=scontent.ftbs6-2.fna&_nc_gid=Mgos-VwG5ZOwtSzRG0ttJg&oh=00_AfgQbHXvlAWZ8LQzppwwMhaXMhU0Kpbqeexr_-VQZ-sNQQ&oe=691A92DC" alt="Жилой дом с камином"></div>
+        <h4>Кахетия</h4>
+        <p>Винный тур по Кахетию дегустация вин и карсивый вид на Алазанскую долину.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">☕️</div>
+        <h4>Боржоми</h4>
+        <p>Минеральный город Боржоми.</p>
+      </div>
+      <div class="card feature">
+        <div class="icon">🧭</div>
+        <h4>Мцхета</h4>
+        <p>Древная столица Грузии город Мцхета.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LODGING / SLIDER ================= -->
+  <section class="lodging container" id="gallery">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h2 style="margin:0">Галерея</h2>
+      <div style="display:flex;gap:.6rem">
+        <button class="nav-btn nav-prev" aria-label="Назад">◀</button>
+        <button class="nav-btn nav-next" aria-label="Вперёд">▶</button>
+      </div>
+    </div>
+    <div class="slider">
+      <div class="slides" id="slides">
+        <!-- Карточки комнат -->
+        <article class="slide card room">
+          <div class="photo"><img src="https://scontent.ftbs6-2.fna.fbcdn.net/v/t39.30808-6/484972980_624089390386935_4600384793537212839_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=bJ13bUKViPYQ7kNvwHDSOcm&_nc_oc=AdlhPNqHgvO-7xA-h_C18uJf5EWSuz7_SboVBKAsaYtEDlxcrcV_gv_fvvH_uWrSgOg&_nc_zt=23&_nc_ht=scontent.ftbs6-2.fna&_nc_gid=Mgos-VwG5ZOwtSzRG0ttJg&oh=00_AfgQbHXvlAWZ8LQzppwwMhaXMhU0Kpbqeexr_-VQZ-sNQQ&oe=691A92DC" alt="Жилой дом с камином"></div>
+          <div class="body">
+            <div class="title">Транасфер</div>
+            <div class="meta" style="color:var(--ink-500)">До 6 гостей</div>
+          </div>
+        </article>
+        <article class="slide card room">
+          <div class="photo"><img src="https://scontent.ftbs4-2.fna.fbcdn.net/v/t39.30808-6/465873489_17898249720088662_1928419601577113944_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ojs6dig26mQQ7kNvwFBnw5b&_nc_oc=Adle5Q8mU3qXcux7WX1E8yBQYTeRM6ULKRR9oXqeOJYaQxg1ZksInvwP29AsBA30nVQ&_nc_zt=23&_nc_ht=scontent.ftbs4-2.fna&_nc_gid=4dxJsRkeSTGLMadzjPwsAw&oh=00_Afi5vFUkdz7ee4NN4WwVrsRFKj1unyqrfM3TIoIRS9G8WQ&oe=691A9446" alt="Дом рыбака"></div>
+          <div class="body">
+            <div class="title">Туры</div>
+            <div class="meta" style="color:var(--ink-500)">До 4 гостей</div>
+          </div>
+        </article>
+        <article class="slide card room">
+          <div class="photo"><img src="https://scontent.ftbs4-2.fna.fbcdn.net/v/t39.30808-6/465721155_17898255333088662_1163674071180642366_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=oUvdZxa8DK8Q7kNvwEt2odo&_nc_oc=Adl-OUBjXroF_vraGoecZRgJa7RGsep-LUl2FwBtkQ6oXNqhqR4-mMqt_Q7xOfzu2zE&_nc_zt=23&_nc_ht=scontent.ftbs4-2.fna&_nc_gid=aURYYhUDGFSXCK5SkAAwSw&oh=00_AfgOOUp7GBa4mBXA05VAqIzIfMu0XWArUPIeB2sPqQB8eQ&oe=691AA57E" alt="Дом источника"></div>
+          <div class="body">
+            <div class="title">Груповые Туры</div>
+            <div class="meta" style="color:var(--ink-500)">До 4 гостей</div>
+          </div>
+        </article>
+        <article class="slide card room">
+          <div class="photo"><img src="https://scontent.ftbs4-2.fna.fbcdn.net/v/t39.30808-6/465874614_17898250581088662_2571345133883938442_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=QaOK4K1OUcoQ7kNvwFBlRfz&_nc_oc=AdllP8ojy5B_rxMbcUej0ejoAz0L8OfjGfAO0bKAVJs56VrcRf0gfQpqUj0XT-gXeUo&_nc_zt=23&_nc_ht=scontent.ftbs4-2.fna&_nc_gid=tQHbdmXjUj__IlDqczhYdQ&oh=00_Afi3yQXQDS5enTswTs52GEpaTMHxN-iyHpdxPJ0BbNu8LQ&oe=691AAB4F" alt="Сосновый коттедж"></div>
+          <div class="body">
+            <div class="title">Экскурсии</div>
+            <div class="meta" style="color:var(--ink-500)">До 3 гостей</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT (деревянные дома у реки) ================= -->
+  <section class="about" id="about">
+    <div class="container wrap">
+      <div class="card" style="padding:16px">
+        <img src="https://scontent.ftbs6-2.fna.fbcdn.net/v/t39.30808-6/485153617_623137070482167_8333879739952204179_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_ohc=nkYz55JBKqwQ7kNvwHCOvRt&_nc_oc=AdkpTYQQ0RP5dnbNUmUW0fC3qisT7ijLbQRQLVrtOHVhwdudNTXiZHHso4xFs42Hggs&_nc_zt=23&_nc_ht=scontent.ftbs6-2.fna&_nc_gid=2jX2xeRy271fBjTwdmdu2w&oh=00_AfjEdqV2ZF2kMCzkGzp5Z8rQ53R4SsEzSGv1Idy71Wr4aQ&oe=691AAEE3" alt="About US" style="border-radius:12px"/>
+      </div>
+      <div>
+        <span class="tag">Text</span>
+        <h2 style="margin:.6rem 0 .4rem">Text</h2>
+        <p style="color:var(--ink-700)">Text</p>
+        <ul style="margin:0 0 16px;color:var(--ink-700)">
+          <li>More</li>
+          <li>More</li>
+          <li>More</li>
+        </ul>
+        <a class="btn" href="#contacts">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq container" id="faq">
+    <h2 style="margin:0 0 14px">Частые вопросы</h2>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-btn">Как забронировать? <span>＋</span></button>
+        <div class="acc-panel"><div class="inner">Ответ</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Вопрос <span>＋</span></button>
+        <div class="acc-panel"><div class="inner">Ответ.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Есть ли Wi‑Fi? <span>＋</span></button>
+        <div class="acc-panel"><div class="inner">Ответ.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn">Экскурсии и трансфер? <span>＋</span></button>
+        <div class="acc-panel"><div class="inner">Организуем трансфер из Тбилиси/аэропорта, туры в Кахети, Казбеги, Боржоми, Тбилиси‑обзорная.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="reviews container" id="reviews">
+    <h2 style="margin:0 0 16px">Отзывы наших гостей</h2>
+    <div class="grid g3 reveal">
+      <div class="review">
+        <div class="avatar"></div>
+        <div>
+          <strong>Гость.</strong> · ⭐️⭐️⭐️⭐️⭐️
+          <p style="margin:.35rem 0 0;color:var(--ink-700)">Ответы</p>
+        </div>
+      </div>
+      <div class="review">
+        <div class="avatar"></div>
+        <div>
+          <strong>Гость.</strong> · ⭐️⭐️⭐️⭐️
+          <p style="margin:.35rem 0 0;color:var(--ink-700)">Ответы</p>
+        </div>
+      </div>
+      <div class="review">
+        <div class="avatar"></div>
+        <div>
+          <strong>Гость.</strong> · ⭐️⭐️⭐️⭐️⭐️
+          <p style="margin:.35rem 0 0;color:var(--ink-700)">Ответы</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACTS ================= -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <h2 style="margin:0 0 10px">Свяжитесь с нами</h2>
+      <div class="contact-grid">
+        <div class="card" style="padding:18px">
+          <p style="margin:.2rem 0">Телефон: <a href="tel:+995577007519">+995 577 007 519</a></p>
+          <p style="margin:.2rem 0">Email: <a href="mailto:info@vityaz.blue">info@elegant.travel</a></p>
+          <div style="display:flex;gap:.6rem;margin-top:10px;flex-wrap:wrap">
+            <a class="btn" href="https://wa.me/995577007519" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-outline" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-outline" href="#" target="_blank" rel="noopener">Instagram</a>
+          </div>
+          <p style="margin:14px 0 0;color:var(--ink-500)">Напишите удобный вам период, количество гостей и пожелания — мы быстро ответим.</p>
+        </div>
+        <div class="card" style="overflow:hidden">
+          <iframe title="Карта" src="https://scontent.ftbs6-2.fna.fbcdn.net/v/t39.30808-6/469150176_555347920444428_5976720540752139282_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_ohc=3wUuNp_EcpAQ7kNvwGfE93M&_nc_oc=AdnlSTenQgtN8I0eIMZ-WFu705pjvlIPuxVih5p5L7p15KR_m0GK8-5e8hB-lQi-miM&_nc_zt=23&_nc_ht=scontent.ftbs6-2.fna&_nc_gid=7WBwZmIL6WMffCxFZdH0AA&oh=00_Afj_w9ZnTmdIxrc1GOKSW3eObOQtLf5OBA_beNk0lCGB1g&oe=691AC7CB" style="border:0;width:100%;height:320px"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container" style="display:grid;gap:8px">
+      <div>© <span id="year"></span> Elegant Travel. Все права защищены.</div>
+      <div style="color:#9fb6ca">Georgia.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Текущий год
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Параллакс героя
+    const parallaxEl = document.querySelector('[data-parallax] img');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY * 0.25; // коэффициент параллакса
+      parallaxEl.style.transform = `translateY(${y}px) scale(1.05)`;
+    });
+
+    // Reveal-on-scroll
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal, .feature, .review, .room').forEach(el=>revealObserver.observe(el));
+
+    // Аккордеон FAQ
+    document.querySelectorAll('.acc-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const panel = btn.nextElementSibling;
+        const open = panel.style.maxHeight && panel.style.maxHeight !== '0px';
+        document.querySelectorAll('.acc-panel').forEach(p=>p.style.maxHeight='0');
+        document.querySelectorAll('.acc-btn span').forEach(s=>s.textContent='＋');
+        if(!open){
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          btn.querySelector('span').textContent = '–';
+        }
+      })
+    })
+
+    // Слайдер (горизонтальный скролл) + кнопки
+    const slides = document.getElementById('slides');
+    const prev = document.querySelector('.nav-prev');
+    const next = document.querySelector('.nav-next');
+    function scrollByCard(dir){
+      const card = slides.querySelector('.slide');
+      const step = card.getBoundingClientRect().width + 20; // 20px gap
+      slides.scrollBy({left: dir * step, behavior:'smooth'});
+    }
+    prev.addEventListener('click', ()=> scrollByCard(-1));
+    next.addEventListener('click', ()=> scrollByCard(1));
+  </script>
+</body>
+</html>
